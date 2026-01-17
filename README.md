@@ -5,6 +5,48 @@
 Ce projet a pour but d’initier les étudiants à l’usage d’un **stockage objet** (S3 / MinIO / GCS) dans un contexte multi‑groupe.
 Chaque groupe dispose d’un **espace isolé** dans un bucket, et doit y déposer des fichiers correspondant à l’année qui lui est attribuée.
 
+```mermaid
+flowchart LR
+    %% --- GROUPES ---
+    subgraph G1["Groupe 2019"]
+        A1["Élève A"]
+        A2["Élève B"]
+    end
+
+    subgraph G2["Groupe 2020"]
+        B1["Élève C"]
+        B2["Élève D"]
+        B3["Élève E"]
+    end
+
+    subgraph G3["Groupe 2021"]
+        C1["Élève F"]
+        C2["Élève G"]
+    end
+
+    %% --- BUCKET + ARBORESCENCE ---
+    subgraph BKT["Bucket S3://boston-miage"]
+        direction TB
+        R["rentals/"]
+        Y19["year=2019/"]
+        Y20["year=2020/"]
+        Y21["year=2021/"]
+        R --> Y19
+        R --> Y20
+        R --> Y21
+    end
+
+    %% --- DROITS ---
+    G1 -->|Écrit ici| Y19
+    G2 -->|Écrit ici| Y20
+    G3 -->|Écrit ici| Y21
+
+    %% --- LECTURE GLOBALE ---
+    G1 -. Lecture globale .-> R
+    G2 -. Lecture globale .-> R
+    G3 -. Lecture globale .-> R
+```
+
 Le TD permet de découvrir :
 
 - la structure d’un bucket objet
