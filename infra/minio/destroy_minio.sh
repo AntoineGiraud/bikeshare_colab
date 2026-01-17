@@ -29,7 +29,7 @@ echo "--------------------------------------------------"
 echo "-- 3) Suppression des users & policies"
 echo "--------------------------------------------------"
 
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
   USER_NAME="boston-groupe-${YEAR}"
   POLICY_NAME="policy-${YEAR}"
 

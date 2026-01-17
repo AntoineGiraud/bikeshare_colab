@@ -19,7 +19,7 @@ echo ""
 echo "-----------------------------------------------------"
 echo "-- 2) Suppression des comptes de service"
 echo "-----------------------------------------------------"
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
 
   SA_NAME="boston-groupe-${YEAR}"
   SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"

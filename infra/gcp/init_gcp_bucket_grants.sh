@@ -20,7 +20,7 @@ echo "-----------------------------------------------------"
 echo "-- 2) Création 1 groupe par année & grant associés"
 echo "-----------------------------------------------------"
 
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
   SA_NAME="boston-groupe-${YEAR}"
   SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
   PREFIX="rentals/year=${YEAR}/"
@@ -48,7 +48,7 @@ echo "-----------------------------------------------------"
 echo "-- 3) Génération des tokens temporaires"
 echo "-----------------------------------------------------"
 
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
   SA_NAME="boston-groupe-${YEAR}"
   SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 

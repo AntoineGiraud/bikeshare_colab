@@ -24,7 +24,7 @@ echo "-----------------------------------------------------"
 echo "-- 2) Création 1 user IAM par année & policies associées"
 echo "-----------------------------------------------------"
 
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
   USER_NAME="boston-groupe-${YEAR}"
   PREFIX="rentals/year=${YEAR}/"
 
@@ -34,9 +34,7 @@ for YEAR in {2015..2025}; do
   aws iam create-user --user-name ${USER_NAME}
 
   # 2.2) Génération de la policy JSON temporaire
-  POLICY_FILE="/tmp/policy-${YEAR}.json"
-
-  cat > ${POLICY_FILE} <<EOF
+POLICY_JSON=$(cat <<EOF
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -64,12 +62,14 @@ for YEAR in {2015..2025}; do
   ]
 }
 EOF
+)
 
   # 2.3) Création de la policy IAM
   POLICY_ARN=$(aws iam create-policy \
-    --policy-name "boston-groupe-${YEAR}-policy" \
-    --policy-document file://${POLICY_FILE} \
-    --query Policy.Arn --output text)
+  --policy-name "boston-groupe-${YEAR}-policy" \
+  --policy-document "$POLICY_JSON" \
+  --query Policy.Arn --output text)
+
 
   # 2.4) Attachement de la policy au user
   aws iam attach-user-policy \
@@ -84,7 +84,7 @@ echo "-----------------------------------------------------"
 echo "-- 3) Génération des Access Keys par groupe"
 echo "-----------------------------------------------------"
 
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
   USER_NAME="boston-groupe-${YEAR}"
 
   echo "🕵🏻 Groupe ${USER_NAME}"

@@ -25,7 +25,7 @@ echo "-----------------------------------------------------"
 echo "-- 2) Création 1 user par année & policies associées"
 echo "-----------------------------------------------------"
 
-for YEAR in {2015..2025}; do
+for YEAR in {2024..2025}; do
   USER_NAME="boston-groupe-${YEAR}"
   POLICY_NAME="policy-${YEAR}"
   PREFIX="rentals/year=${YEAR}/"

@@ -150,3 +150,19 @@ Cela permet de réinitialiser l’environnement entre deux sessions de TD.
 - Les credentials sont **indépendants** des comptes système.
 - Les policies S3 sont **déclaratives** et très lisibles.
 - MinIO est un excellent terrain d’expérimentation car il est **S3‑compatible** et **sans contraintes d’organisation**.
+
+## Setup & cnx to the cloud providers
+
+### aws
+
+- aws cli
+  - windows: `msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi`
+  - other: cf. [aws install page](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+- 1st connexion: `aws configure`
+    ```bash
+    AWS Access Key ID [None]: AKIAxxxxxxxxxxxx
+    AWS Secret Access Key [None]: xxxxxxxxxxxxxxxxxxxxx
+    Default region name [None]: eu-west-3 # Paris
+    Default output format [None]: json
+    ```
+- valider : `aws s3 ls`
