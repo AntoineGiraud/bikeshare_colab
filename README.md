@@ -166,3 +166,10 @@ Cela permet de réinitialiser l’environnement entre deux sessions de TD.
     Default output format [None]: json
     ```
 - valider : `aws s3 ls`
+
+### MinIO
+
+#### Podman (alternative à docker)
+
+cf. [install podman](https://podman.io/docs/installation)
+
