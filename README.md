@@ -7,6 +7,10 @@ Chaque groupe dispose d’un **espace isolé** dans un bucket, et doit y dépose
 
 ```mermaid
 flowchart LR
+
+    %% --- SOURCE COMMUNE CSV ---
+    SRC["📦 Source commune<br/>Fichiers .csv.zip<br/><i>(à convertir en .parquet)</i>"]
+
     %% --- GROUPES ---
     subgraph G1["Groupe 2019"]
         A1["Élève A"]
@@ -25,7 +29,7 @@ flowchart LR
     end
 
     %% --- BUCKET + ARBORESCENCE ---
-    subgraph BKT["Bucket S3://boston-miage"]
+    subgraph BKT["Bucket s3://bucket-commun"]
         direction TB
         R["rentals/"]
         Y19["year=2019/"]
@@ -36,12 +40,17 @@ flowchart LR
         R --> Y21
     end
 
-    %% --- DROITS ---
-    G1 -->|Écrit ici| Y19
-    G2 -->|Écrit ici| Y20
-    G3 -->|Écrit ici| Y21
+    %% --- SOURCE COMMUNE -> GROUPES ---
+    SRC -->|lit| G1
+    SRC -->|lit| G2
+    SRC -->|lit| G3
 
-    %% --- LECTURE GLOBALE ---
+    %% --- GROUPES -> BUCKET (ÉCRITURE) ---
+    G1 -->|Dépose .parquet| Y19
+    G2 -->|Dépose .parquet| Y20
+    G3 -->|Dépose .parquet| Y21
+
+    %% --- LECTURE GLOBALE DU BUCKET ---
     G1 -. Lecture globale .-> R
     G2 -. Lecture globale .-> R
     G3 -. Lecture globale .-> R
