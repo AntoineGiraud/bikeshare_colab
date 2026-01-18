@@ -29,7 +29,7 @@ flowchart LR
     end
 
     %% --- BUCKET + ARBORESCENCE ---
-    subgraph BKT["Bucket s3://bucket-commun"]
+    subgraph BKT["Bucket s3://bike-colab"]
         direction TB
         R["rentals/"]
         Y19["year=2019/"]
@@ -41,9 +41,9 @@ flowchart LR
     end
 
     %% --- SOURCE COMMUNE -> GROUPES ---
-    SRC -->|lit| G1
-    SRC -->|lit| G2
-    SRC -->|lit| G3
+    SRC -->|lit 2019| G1
+    SRC -->|lit 2020| G2
+    SRC -->|lit 2021| G3
 
     %% --- GROUPES -> BUCKET (ÉCRITURE) ---
     G1 -->|Dépose .parquet| Y19
