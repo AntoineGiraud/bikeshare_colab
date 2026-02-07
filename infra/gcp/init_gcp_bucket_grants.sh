@@ -44,18 +44,39 @@ done
 echo ""
 
 
+# echo "-----------------------------------------------------"
+# echo "-- 3) Génération des tokens temporaires"
+# echo "-----------------------------------------------------"
+
+# for YEAR in {2024..2025}; do
+#   SA_NAME="boston-groupe-${YEAR}"
+#   SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
+
+#   echo "🕵🏻 Groupe ${SA_EMAIL}"
+#   gcloud auth print-access-token \
+#     --impersonate-service-account=${SA_EMAIL}
+
+#   echo "________________________________________"
+#   echo ""
+# done
+
 echo "-----------------------------------------------------"
-echo "-- 3) Génération des tokens temporaires"
+echo "-- 3) bis Génération des clés HMAC"
 echo "-----------------------------------------------------"
 
 for YEAR in {2024..2025}; do
   SA_NAME="boston-groupe-${YEAR}"
   SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
-  echo "🕵🏻 Groupe ${SA_EMAIL}"
-  gcloud auth print-access-token \
-    --impersonate-service-account=${SA_EMAIL}
+  echo "🔐 Groupe ${SA_EMAIL}"
 
-  echo "________________________________________"
-  echo ""
+  # Création de la clé HMAC
+  HMAC_JSON=$(gcloud storage hmac create ${SA_EMAIL} --project=${PROJECT_ID} --format=json)
+
+  # Extraction propre des champs
+  ACCESS_ID=$(echo "$HMAC_JSON" | jq -r '.accessId')
+  SECRET=$(echo "$HMAC_JSON" | jq -r '.secret')
+
+  echo "  ➡️  HMAC Access ID : ${ACCESS_ID}"
+  echo "  ➡️  HMAC Secret    : ${SECRET}"
 done
